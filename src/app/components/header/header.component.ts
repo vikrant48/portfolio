@@ -1,90 +1,41 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { ConfigService } from '../../services/config.service';
+import { PROFILE } from '../../data/portfolio';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [],
   templateUrl: './header.component.html',
   styleUrl: './header.component.css'
 })
-export class HeaderComponent implements OnInit, OnDestroy {
-  isMobileMenuOpen = false;
-  currentTypingText = '';
-  private typingTexts = [
-    'Software Development Engineer',
-    'Spring Boot & Java Developer',
-    'GenAI & RAG Engineer',
-    'Full Stack Developer',
-    'Problem Solver'
+export class HeaderComponent implements OnInit {
+  readonly profile = PROFILE;
+  readonly nav = [
+    { label: 'Work', href: '#work' },
+    { label: 'Projects', href: '#projects' },
+    { label: 'Skills', href: '#skills' },
+    { label: 'Contact', href: '#contact' },
   ];
-  private currentTextIndex = 0;
-  private currentCharIndex = 0;
-  private isDeleting = false;
-  private typingInterval: any;
-  private resumeUrl = '';
 
-  constructor(private configService: ConfigService) { }
+  resumeUrl = PROFILE.resumeFallback;
+  menuOpen = false;
+  scrolled = false;
 
-  ngOnInit() {
-    this.startTypingAnimation();
+  constructor(private configService: ConfigService) {}
+
+  ngOnInit(): void {
     this.configService.getConfig().subscribe(config => {
-      if (config && config.resumeUrl) {
-        this.resumeUrl = config.resumeUrl;
-      }
+      if (config?.resumeUrl) this.resumeUrl = config.resumeUrl;
     });
   }
 
-  ngOnDestroy() {
-    if (this.typingInterval) {
-      clearInterval(this.typingInterval);
-    }
+  @HostListener('window:scroll')
+  onScroll(): void {
+    this.scrolled = window.scrollY > 8;
   }
 
-  toggleMobileMenu() {
-    this.isMobileMenuOpen = !this.isMobileMenuOpen;
-  }
-
-  closeMobileMenu() {
-    this.isMobileMenuOpen = false;
-  }
-
-  downloadResume() {
-    // Create a temporary link element to trigger download
-    const link = document.createElement('a');
-    link.href = this.resumeUrl;
-    link.download = 'Vikrant_Chauhan_Resume.pdf';
-    link.target = '_blank';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
-
-  private startTypingAnimation() {
-    this.typingInterval = setInterval(() => {
-      const currentText = this.typingTexts[this.currentTextIndex];
-
-      if (!this.isDeleting) {
-        // Typing
-        this.currentTypingText = currentText.substring(0, this.currentCharIndex + 1);
-        this.currentCharIndex++;
-
-        if (this.currentCharIndex === currentText.length) {
-          // Pause before deleting
-          setTimeout(() => {
-            this.isDeleting = true;
-          }, 2000);
-        }
-      } else {
-        // Deleting
-        this.currentTypingText = currentText.substring(0, this.currentCharIndex - 1);
-        this.currentCharIndex--;
-
-        if (this.currentCharIndex === 0) {
-          this.isDeleting = false;
-          this.currentTextIndex = (this.currentTextIndex + 1) % this.typingTexts.length;
-        }
-      }
-    }, this.isDeleting ? 50 : 100);
+  @HostListener('document:keydown.escape')
+  closeMenu(): void {
+    this.menuOpen = false;
   }
 }

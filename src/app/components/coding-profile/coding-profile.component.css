@@ -1,0 +1,30 @@
+.practice {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.block { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.block + .block { border-left: 1px solid var(--line); }
+.label { font-size: 12px; color: var(--faint); }
+.big { font-size: 18px; }
+.big .mono { color: var(--accent); font-weight: 500; }
+.note { font-size: 14px; }
+.small { font-size: 14px; margin-top: auto; align-self: flex-start; }
+
+.bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line); gap: 2px; }
+.seg { display: block; height: 100%; }
+.easy { background: #7fb08a; }
+.medium { background: var(--accent); }
+.hard { background: #d47f6f; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: 6px; }
+.legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+
+@media (max-width: 640px) {
+  .practice { grid-template-columns: 1fr; }
+  .block + .block { border-left: 0; border-top: 1px solid var(--line); }
+}

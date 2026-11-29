@@ -1,0 +1,25 @@
+<section id="skills" class="section">
+  <div class="wrap section-grid">
+    <p class="section-label"><b>Skills</b></p>
+
+    <div>
+      <h2 class="section-title">What I work with</h2>
+      <p class="muted intro">Java and Spring Boot are home. Python is for the AI side.</p>
+
+      <dl class="skills">
+        @for (g of skills; track g.group) {
+          <div class="skill-row">
+            <dt class="mono">{{ g.group }}</dt>
+            <dd>
+              @for (item of g.items; track item; let last = $last) {
+                <span>{{ item }}</span>@if (!last) {<span class="sep" aria-hidden="true"> / </span>}
+              }
+            </dd>
+          </div>
+        }
+      </dl>
+
+      <app-coding-profile></app-coding-profile>
+    </div>
+  </div>
+</section>

@@ -1,27 +1,25 @@
-# Angular Portfolio
+# Portfolio
 
-A modern portfolio application showcasing coding statistics and achievements from LeetCode and GitHub.
+Personal site for Vikrant Chauhan. Angular 17 (standalone components), plain CSS on top of Tailwind's reset.
 
-## Features
-- 📊 LeetCode statistics display
-- 🔥 GitHub contribution tracking
-- 📱 Responsive design with Tailwind CSS
-- ⚡ Built with Angular 17
+## Run
 
-## Quick Start
 ```bash
 npm install
-npm start
-```
-Open [http://localhost:4200](http://localhost:4200) to view the portfolio.
-
-## Build
-```bash
-npm run build
+npm start        # http://localhost:4200
+npm run build    # dist/portfolio-app/browser
 ```
 
-## Tech Stack
-- Angular 17
-- TypeScript
-- Tailwind CSS
-- RxJS
+## Editing content
+
+All text (experience, projects, skills, education, links) is in `src/app/data/portfolio.ts`.
+Components only render it, so most updates are a one-file change.
+
+Remote calls that remain:
+
+- `ConfigService`: resume URL from the portfolio server (falls back to `PROFILE.resumeFallback`).
+- `AiService`: the "Ask about my work" chat, served by the portfolio server.
+- `MessageService`: contact form, posted to Formspree.
+- Live LeetCode and GitHub counts in the Skills section (fall back to last known numbers).
+
+Design tokens (colours, fonts, spacing) are CSS variables at the top of `src/styles.css`.

@@ -1,0 +1,44 @@
+<section id="work" class="section">
+  <div class="wrap section-grid">
+    <p class="section-label"><b>Work</b></p>
+
+    <div>
+      @for (job of experience; track job.company) {
+        <article class="job">
+          <header class="job-head">
+            <div>
+              <h2 class="section-title">{{ job.role }}</h2>
+              <p class="muted">{{ job.company }} · {{ job.team }} team · {{ job.location }}</p>
+            </div>
+            <p class="mono job-period">{{ job.period }}</p>
+          </header>
+
+          <ul class="dash-list job-points">
+            @for (point of job.points; track $index) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+
+          <div class="tags">
+            @for (s of job.stack; track s) {
+              <span class="tag">{{ s }}</span>
+            }
+          </div>
+        </article>
+      }
+
+      <h3 class="edu-title mono">Education</h3>
+      <ul class="edu">
+        @for (e of education; track e.school) {
+          <li>
+            <div>
+              <p class="edu-school">{{ e.school }}</p>
+              <p class="muted edu-detail">{{ e.detail }}</p>
+            </div>
+            <p class="mono faint edu-period">{{ e.period }}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>

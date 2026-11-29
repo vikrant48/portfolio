@@ -1,0 +1,38 @@
+.job-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.job-period {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  padding-top: 8px;
+}
+.job-points { margin-bottom: 24px; max-width: 68ch; }
+
+.edu-title {
+  margin-top: 56px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.edu li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.edu li:last-child { border-bottom: 0; }
+.edu-school { font-weight: 500; }
+.edu-detail { font-size: 14px; margin-top: 2px; }
+.edu-period { font-size: 13px; white-space: nowrap; padding-top: 2px; }
+
+@media (max-width: 560px) {
+  .job-head, .edu li { flex-direction: column; gap: 4px; }
+  .job-period { padding-top: 0; }
+}
