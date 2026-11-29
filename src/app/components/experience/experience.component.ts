@@ -3,7 +3,6 @@ import { EDUCATION, EXPERIENCE } from '../../data/portfolio';
 
 @Component({
   selector: 'app-experience',
-  standalone: true,
   templateUrl: './experience.component.html',
   styleUrl: './experience.component.css'
 })

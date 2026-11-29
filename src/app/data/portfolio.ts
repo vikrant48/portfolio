@@ -3,12 +3,15 @@
 
 export interface Link {
   label: string;
-  url: string;
+  /** Omit for a plain note, e.g. a private repo. */
+  url?: string;
 }
 
 export interface Metric {
   value: string;
   label: string;
+  /** Where the number can be checked (scorecard, docs section). */
+  proof?: string;
 }
 
 export interface Project {
@@ -21,7 +24,13 @@ export interface Project {
   points: string[];
   stack: string[];
   links: Link[];
+  /** Route of a long-form case study page. */
+  caseStudy?: string;
 }
+
+/** CareSync's public design docs; section anchors are generated from the headings. */
+export const CARESYNC_DOCS = 'https://caresync-vikrant.vercel.app/docs';
+export const CARESYNC_EVALS = `${CARESYNC_DOCS}#2-13-evals-and-red-team-measured-not-claimed`;
 
 export interface SmallProject {
   name: string;
@@ -70,10 +79,10 @@ export const PROJECTS: Project[] = [
       'a tool-calling agent finds the doctor and slot, prepares the booking, and the patient presses confirm. ' +
       'The agent never books, cancels or pays on its own.',
     metrics: [
-      { value: '17', label: 'agent tools (10 patient, 7 doctor)' },
-      { value: '21/21', label: 'red-team attack prompts blocked' },
-      { value: '85.5→100%', label: 'emergency-triage recall' },
-      { value: '116', label: 'endpoints under object-level RBAC' },
+      { value: '17', label: 'agent tools (10 patient, 7 doctor)', proof: `${CARESYNC_DOCS}#2-4-tool-catalogue` },
+      { value: '21/21', label: 'red-team attack prompts blocked', proof: CARESYNC_EVALS },
+      { value: '85.5→100%', label: 'emergency-triage recall', proof: CARESYNC_EVALS },
+      { value: '116', label: 'endpoints under object-level RBAC', proof: `${CARESYNC_DOCS}#5-security` },
     ],
     flow: {
       title: 'One chat message, end to end',
@@ -102,9 +111,11 @@ export const PROJECTS: Project[] = [
     stack: ['Java 21', 'Spring Boot 3.5', 'PostgreSQL', 'Redis', 'Angular 19', 'Groq', 'Gemini', 'LiveKit', 'Razorpay', 'Docker'],
     links: [
       { label: 'Live app', url: 'https://caresync-vikrant.vercel.app/' },
-      { label: 'Design docs', url: 'https://caresync-vikrant.vercel.app/docs' },
+      { label: 'Design docs', url: CARESYNC_DOCS },
       { label: 'Frontend', url: 'https://github.com/vikrant48/CareSync_frontend' },
+      { label: 'Backend: private, available on request' },
     ],
+    caseStudy: '/caresync',
   },
   {
     slug: 'cognidocs',

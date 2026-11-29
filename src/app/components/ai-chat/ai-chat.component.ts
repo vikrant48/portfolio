@@ -1,4 +1,5 @@
-import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, PLATFORM_ID, ViewChild, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AiService } from '../../services/ai.service';
 import { renderMarkdown } from './markdown';
@@ -17,17 +18,17 @@ const GREETING: Message = {
 };
 
 @Component({
-  selector: 'app-ai-chat',
-  standalone: true,
-  imports: [FormsModule],
-  templateUrl: './ai-chat.component.html',
-  styleUrl: './ai-chat.component.css'
+    selector: 'app-ai-chat',
+    imports: [FormsModule],
+    templateUrl: './ai-chat.component.html',
+    styleUrl: './ai-chat.component.css'
 })
 export class AiChatComponent implements OnInit, OnDestroy {
   @ViewChild('log') private log?: ElementRef<HTMLElement>;
 
   private static readonly HINT_KEY = 'chat-hint-seen';
   private hintTimer?: ReturnType<typeof setTimeout>;
+  private readonly platformId = inject(PLATFORM_ID);
   showHint = false;
 
   readonly suggestions = [
@@ -45,8 +46,8 @@ export class AiChatComponent implements OnInit, OnDestroy {
   constructor(private aiService: AiService) {}
 
   ngOnInit(): void {
-    // Point the chat out once per visitor, a few seconds after the page loads.
-    if (!this.hintSeen()) {
+    // Point the chat out once per visitor, a few seconds after the page loads (browser only, not at prerender).
+    if (isPlatformBrowser(this.platformId) && !this.hintSeen()) {
       this.hintTimer = setTimeout(() => { if (!this.isOpen) this.showHint = true; }, 3500);
     }
   }

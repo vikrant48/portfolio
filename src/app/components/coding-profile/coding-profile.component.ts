@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { PROFILE } from '../../data/portfolio';
 
@@ -11,7 +12,6 @@ interface LeetCodeStats {
 
 @Component({
   selector: 'app-coding-profile',
-  standalone: true,
   templateUrl: './coding-profile.component.html',
   styleUrl: './coding-profile.component.css'
 })
@@ -22,9 +22,14 @@ export class CodingProfileComponent implements OnInit {
   leetcode: LeetCodeStats = { totalSolved: 565, easySolved: 301, mediumSolved: 239, hardSolved: 25 };
   repos: number | null = null;
 
+  private readonly platformId = inject(PLATFORM_ID);
+
   constructor(private http: HttpClient) {}
 
   ngOnInit(): void {
+    // Prerendered HTML carries the last known numbers; live ones are fetched in the browser.
+    if (!isPlatformBrowser(this.platformId)) return;
+
     this.http.get<any>('https://leetcode-api-faisalshohag.vercel.app/vikrantlee').subscribe({
       next: d => {
         if (d?.totalSolved) {

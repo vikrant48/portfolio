@@ -6,15 +6,13 @@ import { PROFILE } from '../../data/portfolio';
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 @Component({
-  selector: 'app-contact',
-  standalone: true,
-  imports: [ReactiveFormsModule],
-  templateUrl: './contact.component.html',
-  styleUrl: './contact.component.css'
+    selector: 'app-contact',
+    imports: [ReactiveFormsModule],
+    templateUrl: './contact.component.html',
+    styleUrl: './contact.component.css'
 })
 export class ContactComponent {
   readonly profile = PROFILE;
-  readonly year = new Date().getFullYear();
   status: Status = 'idle';
 
   readonly form = this.fb.nonNullable.group({

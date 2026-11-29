@@ -20,69 +20,13 @@
 .project-links { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; padding-top: 4px; }
 
 .project-summary { margin-top: 16px; max-width: 66ch; font-size: 17px; }
-
-/* Metrics strip: one row of cells split by hairlines */
-.metrics {
-  margin: 28px 0;
-  display: grid;
-  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-}
-.metric { padding: 16px 18px; border-left: 1px solid var(--line); }
-.metric:first-child { border-left: 0; }
-.metric dt { font-size: 22px; font-weight: 500; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; }
-.metric dd { margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--muted); }
-
+.case-btn { margin-top: 20px; border-color: var(--accent); color: var(--accent); }
+.case-btn:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .project-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 280px;
   gap: 32px;
   margin-bottom: 24px;
-}
-
-/* Numbered pipeline, read top to bottom */
-.flow {
-  align-self: start;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 16px 18px;
-}
-.flow-title { font-size: 12px; color: var(--faint); margin-bottom: 12px; }
-.flow ol { counter-reset: step; display: grid; gap: 0; }
-.flow li {
-  counter-increment: step;
-  position: relative;
-  padding: 0 0 12px 28px;
-  font-size: 14px;
-  line-height: 1.45;
-}
-.flow li:last-child { padding-bottom: 0; }
-.flow li::before {
-  content: counter(step);
-  position: absolute;
-  left: 0;
-  top: 1px;
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--faint);
-  width: 18px;
-  height: 18px;
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--bg);
-}
-.flow li:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  left: 9px;
-  top: 20px;
-  bottom: 1px;
-  width: 1px;
-  background: var(--line-strong);
 }
 
 .more-title { margin-top: 64px; font-size: 13px; font-weight: 500; color: var(--muted); }
@@ -103,8 +47,5 @@
   .project-body { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .metric:nth-child(odd) { border-left: 0; }
-  .metric:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .more li { flex-direction: column; gap: 8px; }
 }

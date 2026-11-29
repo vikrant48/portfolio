@@ -5,7 +5,8 @@
     <div>
       <h2 class="section-title">Things I’ve built end to end</h2>
       <p class="muted intro">
-        Three projects, each running publicly. The numbers come from the repos and their eval suites.
+        Three projects, each running publicly. The numbers come from the repos and their eval suites; follow
+        “Source” under a number to check it.
       </p>
 
       @for (p of projects; track p.slug) {
@@ -16,19 +17,32 @@
               <p class="mono faint project-kind">{{ p.kind }}</p>
             </div>
             <ul class="project-links">
-              @for (l of p.links; track l.url) {
-                <li><a class="link ext" [href]="l.url" target="_blank" rel="noopener noreferrer">{{ l.label }}</a></li>
+              @for (l of p.links; track l.label) {
+                @if (l.url) {
+                  <li><a class="link ext" [href]="l.url" target="_blank" rel="noopener noreferrer">{{ l.label }}</a></li>
+                } @else {
+                  <li class="faint">{{ l.label }}</li>
+                }
               }
             </ul>
           </header>
 
           <p class="project-summary">{{ p.summary }}</p>
 
+          @if (p.caseStudy) {
+            <a class="btn case-btn" [routerLink]="p.caseStudy">Read the case study →</a>
+          }
+
           <dl class="metrics" [style.--cols]="p.metrics.length">
             @for (m of p.metrics; track m.label) {
               <div class="metric">
-                <dt class="mono">{{ m.value }}</dt>
-                <dd>{{ m.label }}</dd>
+                <dt>{{ m.value }}</dt>
+                <dd>
+                  {{ m.label }}
+                  @if (m.proof) {
+                    <br><a class="link ext proof" [href]="m.proof" target="_blank" rel="noopener noreferrer">Source</a>
+                  }
+                </dd>
               </div>
             }
           </dl>
@@ -41,7 +55,7 @@
             </ul>
 
             <aside class="flow">
-              <p class="flow-title mono">{{ p.flow.title }}</p>
+              <p class="flow-title">{{ p.flow.title }}</p>
               <ol>
                 @for (step of p.flow.steps; track $index) {
                   <li>{{ step }}</li>
@@ -67,7 +81,7 @@
               <p class="muted more-note">{{ s.note }}</p>
             </div>
             <p class="more-links">
-              @for (l of s.links; track l.url) {
+              @for (l of s.links; track l.label) {
                 <a class="link ext" [href]="l.url" target="_blank" rel="noopener noreferrer">{{ l.label }}</a>
               }
             </p>

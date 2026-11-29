@@ -1,37 +1,35 @@
-import { Component, HostListener, OnInit } from '@angular/core';
-import { ConfigService } from '../../services/config.service';
-import { PROFILE } from '../../data/portfolio';
+import { Component, HostListener, OnInit, PLATFORM_ID, inject } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { ResumeService } from '../../services/resume.service';
 
 @Component({
-  selector: 'app-header',
-  standalone: true,
-  templateUrl: './header.component.html',
-  styleUrl: './header.component.css'
+    selector: 'app-header',
+    imports: [RouterLink],
+    templateUrl: './header.component.html',
+    styleUrl: './header.component.css'
 })
 export class HeaderComponent implements OnInit {
-  readonly profile = PROFILE;
   readonly nav = [
-    { label: 'Work', href: '#work' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Work', fragment: 'work' },
+    { label: 'Projects', fragment: 'projects' },
+    { label: 'Skills', fragment: 'skills' },
+    { label: 'Contact', fragment: 'contact' },
   ];
 
-  resumeUrl = PROFILE.resumeFallback;
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly resume = inject(ResumeService);
+  resumeUrl = this.resume.fallback;
   menuOpen = false;
   scrolled = false;
 
-  constructor(private configService: ConfigService) {}
-
   ngOnInit(): void {
-    this.configService.getConfig().subscribe(config => {
-      if (config?.resumeUrl) this.resumeUrl = config.resumeUrl;
-    });
+    this.resume.url$.subscribe(url => (this.resumeUrl = url));
   }
 
   @HostListener('window:scroll')
   onScroll(): void {
-    this.scrolled = window.scrollY > 8;
+    if (isPlatformBrowser(this.platformId)) this.scrolled = window.scrollY > 8;
   }
 
   @HostListener('document:keydown.escape')

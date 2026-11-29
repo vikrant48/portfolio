@@ -1,0 +1,228 @@
+<article class="cs">
+  <!-- Intro -->
+  <header class="cs-hero">
+    <div class="wrap">
+      <a class="back mono" routerLink="/" fragment="caresync">← All projects</a>
+      <p class="mono faint cs-kind">{{ c.kind }}</p>
+      <h1 class="cs-title">{{ c.title }}</h1>
+      <p class="cs-lede">{{ c.lede }}</p>
+      <ul class="cs-links">
+        @for (l of c.links; track l.label) {
+          @if (l.url) {
+            <li><a class="link ext" [href]="l.url" target="_blank" rel="noopener noreferrer">{{ l.label }}</a></li>
+          } @else {
+            <li class="faint">{{ l.label }}</li>
+          }
+        }
+      </ul>
+
+      <dl class="metrics" [style.--cols]="c.metrics.length">
+        @for (m of c.metrics; track m.label) {
+          <div class="metric">
+            <dt>{{ m.value }}</dt>
+            <dd>
+              {{ m.label }}
+              @if (m.proof) {
+                <br><a class="link ext proof" [href]="m.proof" target="_blank" rel="noopener noreferrer">Source</a>
+              }
+            </dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </header>
+
+  <!-- Problem -->
+  <section class="section">
+    <div class="wrap section-grid">
+      <p class="section-label"><b>The problem</b></p>
+      <div class="prose">
+        @for (p of c.problem; track $index) { <p>{{ p }}</p> }
+        <ul class="roles">
+          @for (r of c.roles; track r.who) {
+            <li><span class="mono">{{ r.who }}</span><span class="muted">{{ r.what }}</span></li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architecture -->
+  <section class="section">
+    <div class="wrap section-grid">
+      <p class="section-label"><b>Architecture</b></p>
+      <div>
+        <h2 class="section-title">One API in front of everything</h2>
+        <p class="muted intro">
+          The browser talks to a single stateless Spring Boot API. Every request passes the same security layers before
+          it reaches a service, and the API is the only thing that talks to data stores and AI providers.
+        </p>
+
+        <div class="arch" role="img"
+             aria-label="Angular app talks to the Spring Boot API over REST, SSE and WebSocket. The API passes rate limits, session, role and record-owner checks and an audit interceptor, then talks to PostgreSQL, Redis, Groq, Gemini, Supabase Storage, Razorpay and Resend. Video goes from the browser to LiveKit.">
+          <div class="arch-col">
+            <div class="node">
+              <p class="node-name">{{ c.arch.client.name }}</p>
+              <p class="mono node-note">{{ c.arch.client.note }}</p>
+            </div>
+            <div class="node node-side">
+              <p class="node-name">{{ c.arch.side.name }}</p>
+              <p class="node-note">{{ c.arch.side.note }}</p>
+            </div>
+          </div>
+
+          <div class="edge">
+            <span class="edge-line" aria-hidden="true"></span>
+            <ul class="mono">
+              @for (e of c.arch.edges; track e) { <li>{{ e }}</li> }
+            </ul>
+          </div>
+
+          <div class="node node-api">
+            <p class="node-name">{{ c.arch.api.name }}</p>
+            <p class="mono node-note">{{ c.arch.api.note }}</p>
+            <ol class="layers">
+              @for (l of c.arch.api.layers; track l) { <li class="mono">{{ l }}</li> }
+              <li class="mono layer-core">Controllers → services → repositories</li>
+            </ol>
+          </div>
+
+          <div class="edge edge-short">
+            <span class="edge-line" aria-hidden="true"></span>
+          </div>
+
+          <ul class="services">
+            @for (s of c.arch.services; track s.name) {
+              <li class="node">
+                <p class="node-name">{{ s.name }}</p>
+                <p class="node-note">{{ s.role }}</p>
+              </li>
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- One chat message -->
+  <section class="section">
+    <div class="wrap section-grid">
+      <p class="section-label"><b>The agent</b></p>
+      <div>
+        <h2 class="section-title">One chat message, end to end</h2>
+        <p class="muted intro">
+          “Book a skin doctor tomorrow after 5” goes through six steps. The model can search and prepare; it can never
+          book, cancel or pay by itself.
+        </p>
+        <ol class="steps">
+          @for (s of c.chatFlow; track s.step) {
+            <li>
+              <p class="step-name">{{ s.step }}</p>
+              <p class="muted">{{ s.detail }}</p>
+            </li>
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Evals -->
+  <section class="section">
+    <div class="wrap section-grid">
+      <p class="section-label"><b>Evals</b></p>
+      <div>
+        <h2 class="section-title">Measured, not claimed</h2>
+        <p class="muted intro">
+          Every AI claim is backed by a labelled test set that produces a scorecard. Offline suites gate every build;
+          live suites run against the real model on demand.
+          <a class="link ext" [href]="c.evalsLink" target="_blank" rel="noopener noreferrer">See the full scorecards</a>
+        </p>
+
+        <table class="evals">
+          <thead>
+            <tr><th scope="col">Suite</th><th scope="col">Runs</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            @for (e of c.evals; track e.suite) {
+              <tr>
+                <th scope="row">{{ e.suite }}</th>
+                <td class="mono faint">{{ e.runs }}</td>
+                <td>{{ e.result }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+        <p class="callout">{{ c.evalsNote }}</p>
+
+        <h3 class="mono sub">What the evals caught</h3>
+        <ul class="findings">
+          @for (f of c.findings; track $index) {
+            <li>
+              <p><span class="mono faint">Found</span>{{ f.found }}</p>
+              <p><span class="mono faint">Fixed</span>{{ f.fix }}</p>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hard problems -->
+  <section class="section">
+    <div class="wrap section-grid">
+      <p class="section-label"><b>Hard problems</b></p>
+      <div>
+        <h2 class="section-title">Six problems and how I solved them</h2>
+        <div class="problems">
+          @for (p of c.problems; track p.title) {
+            <article class="problem">
+              <h3>{{ p.title }}</h3>
+              <dl>
+                <dt class="mono">Problem</dt><dd>{{ p.problem }}</dd>
+                <dt class="mono">What I did</dt><dd>{{ p.did }}</dd>
+                <dt class="mono">Result</dt><dd>{{ p.result }}</dd>
+              </dl>
+            </article>
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Decisions + limitations -->
+  <section class="section">
+    <div class="wrap section-grid">
+      <p class="section-label"><b>Decisions</b></p>
+      <div>
+        <h2 class="section-title">Key decisions</h2>
+        <ul class="decisions">
+          @for (d of c.decisions; track d.decision) {
+            <li><p class="decision">{{ d.decision }}</p><p class="muted">{{ d.why }}</p></li>
+          }
+        </ul>
+
+        <h3 class="mono sub">Honest limitations</h3>
+        <ul class="dash-list">
+          @for (l of c.limitations; track $index) { <li>{{ l }}</li> }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="wrap section-grid">
+      <p class="section-label"><b>More</b></p>
+      <div class="cta">
+        <p class="cta-text">
+          The backend repository is private. I’m happy to walk through the code or run a live demo.
+        </p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" [href]="'mailto:' + email + '?subject=CareSync%20walkthrough'">Ask for a walkthrough</a>
+          <a class="btn" routerLink="/" fragment="projects">Back to all projects</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>

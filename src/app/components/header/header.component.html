@@ -1,10 +1,10 @@
 <header class="bar" [class.bar-scrolled]="scrolled || menuOpen">
   <div class="wrap bar-inner">
-    <a href="#top" class="brand" (click)="closeMenu()">Vikrant Chauhan</a>
+    <a routerLink="/" class="brand" (click)="closeMenu()">Vikrant Chauhan</a>
 
     <nav class="bar-links" aria-label="Sections">
-      @for (item of nav; track item.href) {
-        <a [href]="item.href">{{ item.label }}</a>
+      @for (item of nav; track item.fragment) {
+        <a routerLink="/" [fragment]="item.fragment">{{ item.label }}</a>
       }
       <a class="btn" [href]="resumeUrl" target="_blank" rel="noopener noreferrer">Resume</a>
     </nav>
@@ -17,46 +17,10 @@
 
   @if (menuOpen) {
     <nav id="mobile-nav" class="wrap mobile-nav" aria-label="Sections">
-      @for (item of nav; track item.href) {
-        <a [href]="item.href" (click)="closeMenu()">{{ item.label }}</a>
+      @for (item of nav; track item.fragment) {
+        <a routerLink="/" [fragment]="item.fragment" (click)="closeMenu()">{{ item.label }}</a>
       }
       <a [href]="resumeUrl" target="_blank" rel="noopener noreferrer" class="ext" (click)="closeMenu()">Resume</a>
     </nav>
   }
 </header>
-
-<section id="top" class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-text">
-      <p class="mono hero-eyebrow">
-        {{ profile.role }} · {{ profile.company }}, {{ profile.location }}
-      </p>
-
-      <h1 class="hero-title">
-        I build backend systems in Java and Spring&nbsp;Boot, and the LLM features that run on top of them.
-      </h1>
-
-      <p class="hero-lede">
-        Tool-calling agents with a human confirming every action, retrieval pipelines that show their sources,
-        and the evals that keep both honest. Currently on the Recruit &amp; Onboarding team at PeopleStrong.
-        B.Tech from NIT Karnataka, Surathkal.
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects">See the projects</a>
-        <a class="btn" [href]="resumeUrl" target="_blank" rel="noopener noreferrer">Resume</a>
-      </div>
-
-      <ul class="hero-links">
-        <li><a class="link ext" [href]="profile.github" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a class="link ext" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a class="link ext" [href]="profile.leetcode" target="_blank" rel="noopener noreferrer">LeetCode</a></li>
-        <li><a class="link" [href]="'mailto:' + profile.email">{{ profile.email }}</a></li>
-      </ul>
-    </div>
-
-    <figure class="hero-photo">
-      <img src="assets/images/profile_img.png" alt="Portrait of Vikrant Chauhan" width="703" height="944">
-    </figure>
-  </div>
-</section>

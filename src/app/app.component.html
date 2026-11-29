@@ -1,8 +1,16 @@
 <app-header></app-header>
 <main>
-  <app-experience></app-experience>
-  <app-projects></app-projects>
-  <app-skills></app-skills>
-  <app-contact></app-contact>
+  <router-outlet></router-outlet>
 </main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p class="faint">© {{ year }} Vikrant Chauhan</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a routerLink="/caresync">CareSync case study</a>
+      <a routerLink="/" fragment="top">Back to top ↑</a>
+    </nav>
+  </div>
+</footer>
+
 <app-ai-chat></app-ai-chat>
